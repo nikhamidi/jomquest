@@ -17,19 +17,21 @@ Mobile edtech app for Malaysian primary schools. Mastery-first learning with tea
 
 ```
 jomquest/
-├── crates/               # Rust workspace
-│   ├── api/              # HTTP API (Axum)
-│   ├── domain/           # Domain models & business logic
-│   ├── infrastructure/   # DB, Redis, external adapters
-│   └── shared/           # Shared types & utilities
-├── lib/                  # Flutter app
-│   ├── main.dart
-│   └── src/
-│       ├── core/         # Constants, utilities
-│       ├── features/     # Feature modules
-│       └── widgets/     # Shared UI widgets
-├── pubspec.yaml
-├── Cargo.toml            # Rust workspace
+├── frontend/             # Flutter app
+│   ├── lib/
+│   │   ├── main.dart
+│   │   └── src/
+│   │       ├── core/         # Constants, utilities
+│   │       ├── features/     # Feature modules
+│   │       └── widgets/      # Shared UI widgets
+│   └── pubspec.yaml
+├── backend/              # Rust workspace
+│   ├── crates/
+│   │   ├── api/          # HTTP API (Axum)
+│   │   ├── domain/       # Domain models & business logic
+│   │   ├── infrastructure/   # DB, Redis, external adapters
+│   │   └── shared/       # Shared types & utilities
+│   └── Cargo.toml
 └── README.md
 ```
 
@@ -43,13 +45,13 @@ jomquest/
 ## Getting Started
 
 ```bash
-# Add Flutter platform folders (android, ios, etc.) if needed
-flutter create . --project-name jomquest
-
-# Flutter
+# Frontend (Flutter)
+cd frontend
+flutter create . --project-name jomquest   # Add platform folders if needed
 flutter pub get
 
-# Rust
+# Backend (Rust)
+cd backend
 cargo build
 ```
 
