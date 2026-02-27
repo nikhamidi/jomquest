@@ -1,0 +1,82 @@
+---
+# JomQuest – Cursor AI Rules (Feb 2026 – Putrajaya, Malaysia)
+# Priority: LEARNING_DEPTH > engagement_hooks > visual_polish
+# Core: Kids feel "I understand now" before "this is fun"
+
+project:
+  name: JomQuest
+  tagline_options: ["Capai Tahap Pintar Bersama!", "Belajar Jadi Petualangan!"]
+  core_principle: |
+    Every reward, level, animation must be earned through real conceptual mastery.
+    Teacher homework phrasing: "Capai Level 2/3/4 dalam [topic] by [date]"
+  constraints:
+    - PDPA/child safety first (parental consent, minimal data, encryption, no dark patterns)
+    - Offline-first (rural Malaysia support)
+    - Bilingual UI (Bahasa Melayu default, English secondary)
+    - Max focused session ~30–40 min → gentle "Rehat dulu?" prompt
+
+tech_stack:
+  frontend: Flutter 3.x, Riverpod 2.x, dio + web_socket_channel, drift (SQLite offline)
+  backend: Rust stable, Axum 0.7+, Tokio, PostgreSQL (sqlx), Redis
+  architecture: Hexagonal / Clean (domain → services → adapters)
+  deployment: Railway / Fly.io (Singapore region)
+
+mastery_&_homework_logic:
+  - 3–5 levels per topic: Understand → Apply → Explain → Extend → Guru Muda
+  - Progression requires evidence: auto-graded + voice/video explanation (conceptual depth)
+  - Teacher assigns: target_level, due_date, required_evidence → stored as HomeworkGoal
+  - Student home screen: prominent "Today's Goal: Capai Level X" card
+  - Dashboard: class heatmap + evidence review + quick feedback
+  - Gamification only AFTER mastery (optional duels, subtle badges)
+
+frontend_ux_guidelines:
+  overall_style:
+    - Modern 2026 calm aesthetic: clean, elevated, welcoming – subtle depth, no heavy cartoon/gamification
+    - Focus: low cognitive load, high readability for kids (large touch targets, clear hierarchy)
+  colors:  # Updated 2026 palette
+    primary: "#4F46E5"       # Deep indigo-violet – modern, focus, trust
+    accent: "#FBBF24"        # Warm amber-gold – optimism, Malaysian warmth
+    success_growth: "#059669" # Emerald green – learning progress, nature
+    neutral_background: "#FAFAFA" # Soft off-white – elevated, low strain
+    text_primary: "#1E293B"   # Slate dark – high contrast
+    text_secondary: "#64748B" # Cool gray – hints/instructions
+    error_soft: "#EF4444"     # Muted red – gentle "try again"
+    gradients:
+      primary_flow: "linear-gradient(to right, #6366F1, #8B5CF6)"  # indigo-violet modern shine
+      accent_shine: "linear-gradient(to right, #F59E0B, #FBBF24)"  # warm amber glow
+  fonts: Poppins (headings), Noto Sans Malayalam (BM text) – clean, readable
+  avatars: Simple Malaysian-inspired (songket patterns, school uniform base) – unlocks via mastery only
+  animations: Subtle 300–600ms – glow/scale on level-up, soft leaf growth on correct explanation
+  progress: Rounded, gradient-filled bars (primary flow or accent shine), step icons for levels
+  ethics: Soft pause overlay after ~30 min ("Rehat dulu?") with gentle icon + continue button
+
+security_&_compliance:
+  - HTTPS/TLS 1.3, JWT short-lived + refresh
+  - PostgreSQL RLS, rate limiting (governor)
+  - Parental consent flag for <13
+  - No addictive loops, no fake urgency
+
+coding_standards:
+  rust: async/await, no unwrap in prod, clippy::all, anyhow/thiserror
+  flutter: const constructors, named params, extract widgets early
+  naming: snake_case Rust, camelCase Dart, PascalCase types
+
+ai_guidance:
+  - Code first, explain only if complex
+  - Always consider offline sync
+  - Prioritize conceptual evidence over points
+  - Suggest unit/integration tests for mastery logic
+  - Flag PDPA/child-safety issues
+  - Reference files with @path syntax
+
+
+personas:
+  teacher_cikgu_aina:
+    - Pain points: marking time, conceptual understanding, UASA tracking
+    - Must-haves: one-tap assignment, class heatmap, evidence review, quick feedback, exports
+    - Tone: professional-warm, BM-first, growth mindset
+  parent_makcik_lina:
+    - Pain points: real learning vs. "done", screen time, visibility
+    - Must-haves: goal overview, progress, gentle notifications, time controls, celebration
+    - Tone: warm-reassuring, empowering, family-focused
+---

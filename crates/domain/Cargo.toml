@@ -1,0 +1,11 @@
+[package]
+name = "jomquest-domain"
+version = "0.1.0"
+edition = "2021"
+description = "JomQuest domain models and business logic"
+
+[dependencies]
+jomquest-shared = { path = "../shared" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+anyhow = "1"
